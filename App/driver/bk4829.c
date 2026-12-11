@@ -148,7 +148,7 @@ void BK4819_Init(void)
         // ( 8u <<  0));     // AF DAC Gain (after Gain-1 and Gain-2)
         0x33A8);
 
-    BK4819_WriteRegister(0x40, 0x3516);
+    BK4819_WriteRegister(0x40, 0x3660);
 
 #if 1
     const uint8_t dtmf_coeffs[] = {111, 107, 103, 98, 80, 71, 58, 44, 65, 55, 37, 23, 228, 203, 181, 159};
@@ -183,7 +183,7 @@ void BK4819_Init(void)
 
     BK4819_WriteRegister(0x73, 0x4691);
     BK4819_WriteRegister(0x77, 0x88EF);
-    BK4819_WriteRegister(BK4819_REG_19, 0x1041);
+    BK4819_WriteRegister(BK4819_REG_19, 0x9041);
     BK4819_WriteRegister(BK4819_REG_28, 0x0B40);
     BK4819_WriteRegister(BK4819_REG_29, 0xAA00);
     BK4819_WriteRegister(0x2A, 0x6600);
@@ -911,7 +911,7 @@ void BK4819_DisableScramble(void)
 {
     const uint16_t Value = BK4819_ReadRegister(BK4819_REG_31);
     BK4819_WriteRegister(BK4819_REG_31, Value & ~(1u << 1));
-    BK4819_WriteRegister(BK4819_REG_2B, 0);
+    BK4819_WriteRegister(BK4819_REG_2B, 0x0006);
 }
 
 void BK4819_EnableScramble(uint8_t Type)
@@ -1193,6 +1193,7 @@ void BK4819_ExitBypass(void)
 void BK4819_PrepareTransmit(void)
 {
     BK4819_ExitBypass();
+    BK4819_WriteRegister(BK4819_REG_2B, BK4819_ReadRegister(BK4819_REG_2B) | 0x0006);
     BK4819_ExitTxMute();
     BK4819_TxOn_Beep();
 }

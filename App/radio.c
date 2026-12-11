@@ -1115,7 +1115,7 @@ void RADIO_SetModulation(ModulationMode_t modulation)
             // reg_3d_val = 0x0000;
         }
 
-        BK4819_SetRegValue(afDacGainRegSpec, 0xF);
+        BK4819_SetRegValue(afDacGainRegSpec, 0xB);
         BK4819_WriteRegister(BK4819_REG_3D, reg_3d_val);
         RADIO_SetupAGC(false, false);
         return;
@@ -1129,10 +1129,10 @@ void RADIO_SetModulation(ModulationMode_t modulation)
     switch(modulation) {
         default:
         case MODULATION_FM:
-            mod = BK4819_AF_FM;
+            mod = BK4819_AF_UNKNOWN3;
             break;
         case MODULATION_AM:
-            mod = BK4819_AF_FM; // AM no longer needs special AF setting
+            mod = BK4819_AF_UNKNOWN3; // AM no longer needs special AF setting
             break;
         case MODULATION_USB:
             mod = BK4819_AF_BASEBAND2;
@@ -1203,7 +1203,7 @@ void RADIO_SetModulation(ModulationMode_t modulation)
         BK4819_WriteRegister(BK4819_REG_28, rxGate ? (reg28 | (1u << 8)) : (reg28 & ~(1u << 8)));
     #endif
 
-    BK4819_SetRegValue(afDacGainRegSpec, 0xF);
+    BK4819_SetRegValue(afDacGainRegSpec, 0xB);
     BK4819_WriteRegister(BK4819_REG_3D, modulation == MODULATION_USB ? 0 : 0x2AAB);
     BK4819_SetRegValue(afcDisableRegSpec, modulation != MODULATION_FM);
 

@@ -689,7 +689,7 @@ void BK4819_SetFilterBandwidth(const BK4819_FilterBandwidth_t Bandwidth, const b
             //        = RF 3.5 kHz and weak-RF 2.0 kHz, both doubled because
             //          bit<5> is set in 25k/20k mode => RF 7.0 kHz, weak-RF
             //          4.0 kHz, AF Tx LPF2 3.0 kHz, FM gain 0 dB.
-            val = 0x3028;
+            val = 0x7408;
             break;
 
         case BK4819_FILTER_BW_NARROW:   // 12.5kHz
@@ -697,7 +697,7 @@ void BK4819_SetFilterBandwidth(const BK4819_FilterBandwidth_t Bandwidth, const b
             //          (0b00 << 4)  | (1 << 3)
             //        = RF 4.0 kHz, weak-RF 2.0 kHz, AF Tx LPF2 2.5 kHz,
             //          12.5k mode, FM gain 0 dB.
-            val = 0x4048;
+            val = 0x2048;
             break;
 
         case BK4819_FILTER_BW_NARROWER: // 6.25kHz
